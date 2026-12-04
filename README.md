@@ -156,7 +156,7 @@ la simulation sans avoir à implémenter eux-mêmes les règles du jeu.
 Le diagramme d'activité représente le déroulement du programme, du lancement jusqu'à la fin de la simulation.
 Il permet de visualiser les différentes étapes, les choix effectués par le programme et la boucle des itérations.
 
-<img width="500" height="775" alt="Diagramme d'activité" src="docs/Diagramme_activite_Jeu_de_la_vie.png" />
+<img width="665" height="1053" alt="Diagramme_activite_Jeu_de_la_vie drawio" src="https://github.com/user-attachments/assets/d5b551f0-388e-4605-bfb8-8c101a35dc4c" />
 
 #### Explication des éléments utilisés
 
@@ -210,7 +210,7 @@ Il se lit de haut en bas et montre dans quel ordre les méthodes sont appelées 
 
 Les méthodes utilisées dans ce diagramme sont les mêmes que celles définies dans notre diagramme de classes.
 
-<img width="800" height="555" alt="Diagramme de séquence" src="docs/Diagramme_sequence_Jeu_de_la_vie.png" />
+<img width="1127" height="777" alt="diagramme sequence draw io poo Capture d&#39;écran 2026-12-04 151951" src="https://github.com/user-attachments/assets/b93e765c-62e0-4b78-b6c8-a1a59ba51638" />
 
 #### Explication des éléments utilisés
 
