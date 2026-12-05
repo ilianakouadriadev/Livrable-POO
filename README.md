@@ -79,7 +79,7 @@ dès la phase de conception.
 
 Ce principe consiste à attribuer une seule responsabilité à chaque classe.
 
-Pour respecter ce principe, nous avons identifié les différents besoins de notre jeux, 
+Pour respecter ce principe, nous avons identifié les différents besoins de notre jeu, 
 puis réparti les responsabilités entre plusieurs classes.
 Cette séparation des responsabilités permet de limiter les dépendances entre les classes
 et de faciliter la maintenance du programme. 
