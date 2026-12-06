@@ -79,7 +79,7 @@ dès la phase de conception.
 
 Ce principe consiste à attribuer une seule responsabilité à chaque classe.
 
-Pour respecter ce principe, nous avons identifié les différents besoins de notre jeux, 
+Pour respecter ce principe, nous avons identifié les différents besoins de notre jeu, 
 puis réparti les responsabilités entre plusieurs classes.
 Cette séparation des responsabilités permet de limiter les dépendances entre les classes
 et de faciliter la maintenance du programme. 
@@ -149,3 +149,110 @@ La dépendance indique qu'une classe utilise une autre classe pour réaliser une
 
 Par exemple, `ModeConsole` et `ModeGraphique` utilisent la classe `Jeu` pour exécuter 
 la simulation sans avoir à implémenter eux-mêmes les règles du jeu.
+
+
+### 8.3. Diagramme d'activité
+
+Le diagramme d'activité représente le déroulement du programme, du lancement jusqu'à la fin de la simulation.
+Il permet de visualiser les différentes étapes, les choix effectués par le programme et la boucle des itérations.
+
+<img width="665" height="1053" alt="Diagramme_activite_Jeu_de_la_vie drawio" src="https://github.com/user-attachments/assets/d5b551f0-388e-4605-bfb8-8c101a35dc4c" />
+
+#### Explication des éléments utilisés
+
+**Le nœud initial (rond noir)**
+
+Il indique le point de départ du programme, c'est-à-dire le moment où l'utilisateur lance l'application.
+
+**Les actions (rectangles arrondis)**
+
+Chaque action correspond à une étape réalisée par le programme.
+
+Dans notre diagramme :
+
+- Lire le fichier d'entrée.
+- Créer la grille et les cellules.
+- Calculer la nouvelle grille à partir des règles de Conway.
+- Écrire la grille dans un fichier (mode console).
+- Afficher la grille puis attendre le délai (mode graphique).
+
+**Les décisions (losanges avec une question)**
+
+Une décision permet de choisir un chemin en fonction d'une condition. Les conditions sont écrites entre crochets
+sur les flèches qui sortent du losange.
+
+Dans notre diagramme :
+
+- `fichier valide ?` : si le fichier n'est pas valide, un message d'erreur est affiché et le programme s'arrête.
+- `mode ?` : le programme écrit le résultat dans un fichier en mode console, ou l'affiche dans une fenêtre en mode graphique.
+- `grille stable ou nombre max d'itérations atteint ?` : si ce n'est pas le cas, une nouvelle itération est calculée.
+
+**Les fusions (petits losanges vides)**
+
+Une fusion permet de regrouper plusieurs chemins en un seul.
+Par exemple, après l'écriture du fichier ou l'affichage de la grille, les deux chemins se rejoignent avant de vérifier
+si la simulation est terminée.
+
+**La boucle**
+
+La flèche `[non]` qui remonte vers le haut représente la boucle des itérations : tant que la grille évolue
+et que le nombre maximal d'itérations n'est pas atteint, le programme calcule une nouvelle grille.
+
+**Les nœuds finaux (rond noir entouré)**
+
+Ils indiquent la fin du programme. Notre programme peut se terminer de deux façons : lorsque le fichier est invalide,
+ou lorsque la simulation est terminée.
+
+### 8.4. Diagramme de séquence
+
+Le diagramme de séquence représente les échanges entre les objets de notre programme au cours du temps.
+Il se lit de haut en bas et montre dans quel ordre les méthodes sont appelées lors d'une simulation.
+
+Les méthodes utilisées dans ce diagramme sont les mêmes que celles définies dans notre diagramme de classes.
+
+<img width="1127" height="777" alt="diagramme sequence draw io poo Capture d&#39;écran 2026-12-04 151951" src="https://github.com/user-attachments/assets/b93e765c-62e0-4b78-b6c8-a1a59ba51638" />
+
+#### Explication des éléments utilisés
+
+**Les lignes de vie (rectangles et traits en pointillés)**
+
+Chaque ligne de vie représente un objet du programme : `main`, `GestionFichier`, `ModeExecution`, `Jeu`, `Grille`,
+`RegleConway` et `Cellule`. L'utilisateur est représenté par un acteur.
+
+**Les messages (flèches pleines)**
+
+Un message correspond à l'appel d'une méthode d'un objet par un autre objet.
+Par exemple, `Jeu` appelle la méthode `compterVoisinsVivants(l, c)` de `Grille` pour connaître le nombre de voisines vivantes d'une cellule.
+
+**Les retours (flèches en pointillés)**
+
+Un retour correspond à la valeur renvoyée par une méthode.
+Par exemple, `RegleConway` renvoie le nouvel état de la cellule à `Jeu`.
+
+**La création d'un objet (flèche en pointillés «create»)**
+
+Le mot «create» indique qu'un objet est créé, c'est-à-dire que son constructeur est appelé.
+Par exemple, `main` crée l'objet `jeu` en lui donnant la grille lue dans le fichier et la règle de Conway.
+
+**Les barres d'activation (petits rectangles verticaux)**
+
+Elles indiquent la période pendant laquelle un objet est en train d'exécuter une méthode.
+
+**Les fragments combinés (cadres)**
+
+- `loop [tant que jeu.estTermine() = faux]` : les itérations sont répétées tant que la simulation n'est pas terminée.
+- `loop [pour chaque cellule]` : pour chaque cellule, le jeu compte ses voisines vivantes, demande son prochain état
+  à la règle, puis met à jour son état avec `setEtat()`.
+- `alt` : selon le mode choisi, la grille est écrite dans un fichier (mode console) ou affichée à l'écran (mode graphique).
+
+#### Déroulement d'une simulation
+
+1. L'utilisateur lance le programme en indiquant le chemin du fichier d'entrée.
+2. `main` demande à `GestionFichier` de lire le fichier, qui renvoie la grille initiale.
+3. `main` crée le jeu à partir de la grille et de la règle de Conway.
+4. `main` appelle la méthode `executer(jeu)` du mode choisi. Grâce au polymorphisme, `main` n'a pas besoin de savoir
+   s'il s'agit du mode console ou du mode graphique.
+5. À chaque itération, le mode demande au jeu d'effectuer une itération.
+6. Le jeu calcule le nouvel état de chaque cellule à l'aide de la grille et de la règle de Conway.
+7. Le mode console écrit la grille dans un fichier, le mode graphique l'affiche.
+8. Lorsque la simulation est terminée, le programme s'arrête.
