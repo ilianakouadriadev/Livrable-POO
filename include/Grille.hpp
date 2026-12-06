@@ -14,6 +14,8 @@ public:
     Cellule& getCellule(int i, int c);
     int compterVoisinsVivants(int i, int c);
     bool estIdentique(Grille& autre);
+    int getNbLignes();
+    int getNbColonnes();
 };
 
 

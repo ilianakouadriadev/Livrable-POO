@@ -65,3 +65,11 @@ bool Grille::estIdentique(Grille& autre)
 
     return true;
 }
+int Grille::getNbLignes()
+{
+    return nbLignes;
+}
+int Grille::getNbColonnes()
+{
+    return nbColonnes;
+}
