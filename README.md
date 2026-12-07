@@ -104,12 +104,12 @@ Sa conception s'appuie sur les principes SOLID abordés précédemment,
 notamment le principe de responsabilité unique, qui nous a permis de définir le rôle 
 de chaque classe.
 
-<img width="610" height="629" alt="Capture d’écran 2026-12-01 à 16 25 41" src="https://github.com/user-attachments/assets/b489265f-5ca5-43ea-a65b-e46214c26f83" />
+<img width="1009" height="727" alt="Capture d’écran 2026-12-07 à 19 45 59" src="https://github.com/user-attachments/assets/de6c4cf2-c10e-419c-86ed-b06e90e5ac9d" />
+
 
 #### Explication des relations entre les classes
 
-Pour construire notre diagramme de classes, nous avons utilisé plusieurs types de relations UML 
-afin de représenter les liens entre les différentes classes de notre application.
+Pour construire notre diagramme de classes, nous avons utilisé plusieurs types de relations UML afin de représenter les liens entre les différentes classes de notre application.
 
 **L'héritage (triangle vide)**
 
@@ -121,34 +121,38 @@ Dans notre diagramme :
 - `EtatVivante` et `EtatMorte` héritent de `EtatCellule`.
 - `RegleConway` hérite de `RegleEvolution`.
 
-Ces relations permettent notamment d'utiliser le polymorphisme et de faciliter l'ajout 
-de nouvelles fonctionnalités.
+Ces relations permettent notamment d'utiliser le polymorphisme et de faciliter l'ajout de nouvelles fonctionnalités.
 
 **La composition (losange noir)**
 
-La composition représente une relation forte entre deux classes. Un objet est constitué 
-d'autres objets qui lui appartiennent.
+La composition représente une relation forte entre deux classes. Un objet est constitué d'autres objets qui lui appartiennent.
 
 Dans notre diagramme :
 
 - Un jeu possède une grille.
 - Une grille contient plusieurs cellules.
-- Le mode console possède un objet de gestion des fichiers.
 
 **L'association (trait continu)**
 
-L'association représente un lien entre deux classes sans nécessairement impliquer 
-une relation de possession.
+L'association représente un lien entre deux classes sans nécessairement impliquer une relation de possession.
 
-Par exemple, la classe `Jeu` utilise une règle d'évolution pour déterminer les nouveaux
-états des cellules.
+Dans notre diagramme :
+
+- La classe `Jeu` utilise une règle d'évolution pour déterminer les nouveaux états des cellules.
+- La classe `Cellule` possède une référence à un état, vivant ou mort, à travers un pointeur de type `EtatCellule*`.
 
 **La dépendance (flèche en pointillés)**
 
 La dépendance indique qu'une classe utilise une autre classe pour réaliser une opération.
 
-Par exemple, `ModeConsole` et `ModeGraphique` utilisent la classe `Jeu` pour exécuter 
-la simulation sans avoir à implémenter eux-mêmes les règles du jeu.
+Dans notre diagramme :
+
+- `ModeConsole` et `ModeGraphique` utilisent la classe `Jeu` pour exécuter la simulation sans avoir à implémenter eux-mêmes les règles du jeu.
+- `ModeConsole` utilise les méthodes statiques de `GestionFichier` pour sauvegarder les différentes itérations.
+- `GestionFichier` utilise la classe `Grille` pour charger et sauvegarder les grilles.
+- `TestsUnitaires` utilise les différentes classes du jeu afin de vérifier leur bon fonctionnement.
+
+Enfin, la classe `Terminal` est indépendante des autres classes. Elle est utilisée directement dans le `main.cpp` pour gérer les choix de l'utilisateur sans intervenir dans la logique du jeu.
 
 
 ### 8.3. Diagramme d'activité
