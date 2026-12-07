@@ -158,9 +158,9 @@ Enfin, la classe `Terminal` est indépendante des autres classes. Elle est utili
 ### 8.3. Diagramme d'activité
 
 Le diagramme d'activité représente le déroulement du programme, du lancement jusqu'à la fin de la simulation.
-Il permet de visualiser les différentes étapes, les choix effectués par le programme et la boucle des itérations.
+Il permet de visualiser les différentes étapes, les choix faits par l'utilisateur ou par le programme, et la boucle des itérations.
 
-<img width="665" height="1053" alt="Diagramme_activite_Jeu_de_la_vie drawio" src="https://github.com/user-attachments/assets/d5b551f0-388e-4605-bfb8-8c101a35dc4c" />
+<img width="1522" height="3565" alt="Diagramme_activite_Jeu_de_la_vie" src="https://github.com/user-attachments/assets/0dbe1258-7042-46f5-9775-9083bf32d51d" />
 
 #### Explication des éléments utilisés
 
@@ -174,11 +174,15 @@ Chaque action correspond à une étape réalisée par le programme.
 
 Dans notre diagramme :
 
-- Lire le fichier d'entrée.
-- Créer la grille et les cellules.
-- Calculer la nouvelle grille à partir des règles de Conway.
-- Écrire la grille dans un fichier (mode console).
-- Afficher la grille puis attendre le délai (mode graphique).
+- Lancer les tests unitaires.
+- Afficher le menu avec les motifs du dossier `motifs`.
+- Choisir le motif, le mode et le nombre maximal de générations.
+- Lire les arguments, si le programme est lancé avec des options (`--fichier`, `--mode`, `--iterations`).
+- Lire le fichier d'entrée, puis créer la grille, la règle et le jeu.
+- Écrire chaque génération dans le fichier `sorties/nom_generations.txt`.
+- Afficher la grille dans le terminal et écrire un fichier `iteration_N.txt` (mode console).
+- Afficher la grille dans la fenêtre puis attendre le délai (mode graphique).
+- Écrire la raison de l'arrêt dans le fichier.
 
 **Les décisions (losanges avec une question)**
 
@@ -187,15 +191,17 @@ sur les flèches qui sortent du losange.
 
 Dans notre diagramme :
 
-- `fichier valide ?` : si le fichier n'est pas valide, un message d'erreur est affiché et le programme s'arrête.
-- `mode ?` : le programme écrit le résultat dans un fichier en mode console, ou l'affiche dans une fenêtre en mode graphique.
+- `lancé avec des arguments ?` : sans argument, le programme lance les tests puis affiche le menu dans le terminal.
+  Avec des arguments, il lit directement les options données par l'utilisateur.
+- `fichier valide ?` : si le fichier n'existe pas ou est mal écrit, un message d'erreur est affiché et le programme s'arrête.
+- `Quel mode ?` : le programme affiche la grille dans le terminal en mode console, ou dans une fenêtre en mode graphique.
 - `grille stable ou nombre max d'itérations atteint ?` : si ce n'est pas le cas, une nouvelle itération est calculée.
 
 **Les fusions (petits losanges vides)**
 
 Une fusion permet de regrouper plusieurs chemins en un seul.
-Par exemple, après l'écriture du fichier ou l'affichage de la grille, les deux chemins se rejoignent avant de vérifier
-si la simulation est terminée.
+Par exemple, que l'utilisateur passe par le menu ou par les arguments, les deux chemins se rejoignent
+avant la lecture du fichier d'entrée.
 
 **La boucle**
 
@@ -212,16 +218,17 @@ ou lorsque la simulation est terminée.
 Le diagramme de séquence représente les échanges entre les objets de notre programme au cours du temps.
 Il se lit de haut en bas et montre dans quel ordre les méthodes sont appelées lors d'une simulation.
 
-Les méthodes utilisées dans ce diagramme sont les mêmes que celles définies dans notre diagramme de classes.
+Les méthodes utilisées dans ce diagramme sont celles de notre code.
 
-<img width="1127" height="777" alt="diagramme sequence draw io poo Capture d&#39;écran 2026-12-04 151951" src="https://github.com/user-attachments/assets/b93e765c-62e0-4b78-b6c8-a1a59ba51638" />
+<img width="2913" height="2283" alt="Diagramme_sequence_Jeu_de_la_vie" src="https://github.com/user-attachments/assets/dd7dd746-6526-487c-b0d5-2b2439bf34a8" />
 
 #### Explication des éléments utilisés
 
 **Les lignes de vie (rectangles et traits en pointillés)**
 
-Chaque ligne de vie représente un objet du programme : `main`, `GestionFichier`, `ModeExecution`, `Jeu`, `Grille`,
-`RegleConway` et `Cellule`. L'utilisateur est représenté par un acteur.
+Chaque ligne de vie représente un objet du programme : `main`, `AnalyseurArguments`, `GestionFichier`,
+`EcrivainGenerations`, `ModeExecution`, `Jeu`, `Grille`, `RegleConway` et `Cellule`.
+L'utilisateur est représenté par un acteur.
 
 **Les messages (flèches pleines)**
 
@@ -231,12 +238,14 @@ Par exemple, `Jeu` appelle la méthode `compterVoisinsVivants(l, c)` de `Grille`
 **Les retours (flèches en pointillés)**
 
 Un retour correspond à la valeur renvoyée par une méthode.
-Par exemple, `RegleConway` renvoie le nouvel état de la cellule à `Jeu`.
+Par exemple, `AnalyseurArguments` renvoie à `main` la configuration choisie dans le menu,
+et `RegleConway` renvoie le nouvel état de la cellule à `Jeu`.
 
 **La création d'un objet (flèche en pointillés «create»)**
 
 Le mot «create» indique qu'un objet est créé, c'est-à-dire que son constructeur est appelé.
-Par exemple, `main` crée l'objet `jeu` en lui donnant la grille lue dans le fichier et la règle de Conway.
+Par exemple, `main` crée l'objet `jeu` avec la grille lue dans le fichier, la règle de Conway et le nombre maximal d'itérations.
+Il crée aussi l'objet `ecrivain`, qui ouvre le fichier où seront écrites toutes les générations.
 
 **Les barres d'activation (petits rectangles verticaux)**
 
@@ -247,16 +256,21 @@ Elles indiquent la période pendant laquelle un objet est en train d'exécuter u
 - `loop [tant que jeu.estTermine() = faux]` : les itérations sont répétées tant que la simulation n'est pas terminée.
 - `loop [pour chaque cellule]` : pour chaque cellule, le jeu compte ses voisines vivantes, demande son prochain état
   à la règle, puis met à jour son état avec `setEtat()`.
-- `alt` : selon le mode choisi, la grille est écrite dans un fichier (mode console) ou affichée à l'écran (mode graphique).
+- `alt` : en mode console, la grille est affichée dans le terminal puis sauvegardée dans un fichier `iteration_N.txt`.
+  En mode graphique, elle est dessinée dans la fenêtre, puis le programme attend le délai choisi.
 
 #### Déroulement d'une simulation
 
-1. L'utilisateur lance le programme en indiquant le chemin du fichier d'entrée.
-2. `main` demande à `GestionFichier` de lire le fichier, qui renvoie la grille initiale.
-3. `main` crée le jeu à partir de la grille et de la règle de Conway.
-4. `main` appelle la méthode `executer(jeu)` du mode choisi. Grâce au polymorphisme, `main` n'a pas besoin de savoir
+1. L'utilisateur lance le programme.
+2. `main` appelle `menuInteractif()` : `AnalyseurArguments` affiche le menu, l'utilisateur choisit le motif,
+   le mode et le nombre maximal de générations, puis la configuration est renvoyée à `main`.
+3. `main` demande à `GestionFichier` de charger le fichier choisi, qui renvoie la grille initiale.
+4. `main` crée le jeu et l'écrivain des générations.
+5. `main` appelle la méthode `executer(jeu)` du mode choisi. Grâce au polymorphisme, `main` n'a pas besoin de savoir
    s'il s'agit du mode console ou du mode graphique.
-5. À chaque itération, le mode demande au jeu d'effectuer une itération.
-6. Le jeu calcule le nouvel état de chaque cellule à l'aide de la grille et de la règle de Conway.
-7. Le mode console écrit la grille dans un fichier, le mode graphique l'affiche.
-8. Lorsque la simulation est terminée, le programme s'arrête.
+6. Le mode écrit la génération 0, puis, à chaque tour de boucle, demande au jeu d'effectuer une itération.
+7. Le jeu calcule le nouvel état de chaque cellule à l'aide de la grille et de la règle de Conway,
+   puis vérifie avec `estIdentique()` si la grille a changé.
+8. Le mode écrit la nouvelle génération dans le fichier, puis l'affiche dans le terminal ou dans la fenêtre.
+9. Quand la simulation est terminée, le mode écrit la raison de l'arrêt avec `ecrireFin()`, et le programme se termine.
+
