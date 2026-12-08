@@ -320,44 +320,49 @@ Elles indiquent la période pendant laquelle un objet est en train d'exécuter u
 Afin de faciliter la lecture et la maintenance du code, nous avons choisi de séparer les déclarations des classes de leurs méthodes.
 Notre projet est organisé de la manière suivante :
 
-Livrable-POO/
-│
-├── include/
-│   ├── EtatCellule.hpp
-│   ├── EtatVivante.hpp
-│   ├── EtatMorte.hpp
-│   ├── Cellule.hpp
-│   ├── Grille.hpp
-│   ├── RegleEvolution.hpp
-│   ├── RegleConway.hpp
-│   ├── Jeu.hpp
-│   ├── GestionFichier.hpp
-│   ├── ModeExecution.hpp
-│   ├── ModeConsole.hpp
-│   ├── ModeGraphique.hpp
-│   ├── Terminal.hpp
-│   └── TestsUnitaires.hpp
-│
-├── src/
-│   ├── EtatVivante.cpp
-│   ├── EtatMorte.cpp
-│   ├── Cellule.cpp
-│   ├── Grille.cpp
-│   ├── RegleConway.cpp
-│   ├── Jeu.cpp
-│   ├── GestionFichier.cpp
-│   ├── ModeConsole.cpp
-│   ├── ModeGraphique.cpp
-│   ├── Terminal.cpp
-│   └── TestsUnitaires.cpp
-│
-├── motifs/
-├── modeles/
-├── docs/
-├── main.cpp
-├── Makefile
-├── .gitignore
-└── README.md
+#### Dossier `include/` — Déclaration des classes
+
+- `EtatCellule.hpp`
+- `EtatVivante.hpp`
+- `EtatMorte.hpp`
+- `Cellule.hpp`
+- `Grille.hpp`
+- `RegleEvolution.hpp`
+- `RegleConway.hpp`
+- `Jeu.hpp`
+- `GestionFichier.hpp`
+- `ModeExecution.hpp`
+- `ModeConsole.hpp`
+- `ModeGraphique.hpp`
+- `Terminal.hpp`
+- `TestsUnitaires.hpp`
+
+#### Dossier `src/` — Implémentation des classes
+
+- `EtatVivante.cpp`
+- `EtatMorte.cpp`
+- `Cellule.cpp`
+- `Grille.cpp`
+- `RegleConway.cpp`
+- `Jeu.cpp`
+- `GestionFichier.cpp`
+- `ModeConsole.cpp`
+- `ModeGraphique.cpp`
+- `Terminal.cpp`
+- `TestsUnitaires.cpp`
+
+#### Autres dossiers
+
+- `motifs/`
+- `modeles/`
+- `docs/`
+
+#### Fichiers à la racine du projet
+
+- `main.cpp`
+- `Makefile`
+- `.gitignore`
+- `README.md`
 
 ### Les fichiers et leur Rôle :
 
