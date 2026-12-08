@@ -528,4 +528,124 @@ Il permet de récupérer les choix de l'utilisateur, de charger la grille initia
 Il permet également de lancer les tests unitaires avec un argument spécifique.
 Le programme principal ne contient pas directement les règles du jeu, celles-ci étant implémentées dans les classes correspondantes.
 
+### 8. Utilisation de STL et de SFML
+
+### 8.1. STL (Standard Template Library)
+
+Nous avons utilisé plusieurs éléments de la bibliothèque standard du C++ au cours du développement :
+
+std::vector	 : Stockage des cellules de la grille et des motifs disponibles.
+std::string	 : Manipulation des noms de fichiers et des chemins.
+std::sort	 : Tri des motifs proposés dans le menu.
+
+Nous avons également utilisé d'autres fonctionnalités de la bibliothèque standard du C++ :
+
+std::ifstream	 : Lecture des fichiers.
+std::ofstream	 : Écriture des fichiers.
+std::filesystem	 : Création des dossiers et récupération des fichiers disponibles.
+std::runtime_error	 : Gestion des erreurs.
+std::cin et std::cout	 : Interaction avec l'utilisateur dans le terminal.
+
+### 8.2. La bibliothèque SFML
+
+SFML (Simple and Fast Multimedia Library) est une bibliothèque permettant notamment de créer des applications graphiques en C++.
+Dans notre projet, nous avons utilisé plusieurs classes de cette bibliothèque :
+
+sf::RenderWindow	 : Création et gestion de la fenêtre graphique.
+sf::RectangleShape	 : Représentation graphique des cellules vivantes.
+sf::Vector2f	 : Définition des dimensions des rectangles.
+sf::Event	 : Gestion des événements.
+sf::Clock	 : Gestion du délai entre les itérations.
+sf::Keyboard	 : Gestion des touches du clavier.
+L'utilisation de SFML est limitée à la classe ModeGraphique, ce qui permet de conserver une séparation entre l'affichage et la logique du jeu comme demandé dans les contraintes.
+
+### 9. Guide d'utilisation
+
+### 9.1. Prérequis
+
+Pour compiler et exécuter notre application, il est nécessaire de disposer des outils suivants :
+•	Un compilateur compatible avec C++17.
+•	Git.
+•	Make.
+•	La bibliothèque SFML (SFML 2 lors du développement du jeu).
+
+### 9.2. Récupération du projet
+
+Ouvrir un terminal et exécuter les commandes suivantes :
+git clone https://github.com/ilianakouadriadev/Livrable-POO.git
+cd Livrable-POO
+
+### 9.3.Lancement du programme
+
+Pour accéder au menu interactif, exécuter la commande suivante :
+./main
+
+Le programme demande ensuite à l'utilisateur de sélectionner :
+
+1.	Le motif souhaité.
+2.	Le mode d'exécution (console ou graphique).
+3.	Le nombre maximal d'itérations.
+Il est également possible de lancer directement le programme en indiquant le fichier et le mode d'exécution.
+
+### Mode console :
+
+./main motifs/clignotant.txt console
+### Mode graphique :
+
+./main motifs/planeur.txt graphique
+
+Avec ces commandes directes, le nombre maximal d'itérations est fixé à 100 par défaut.
+
+9.5. Les motifs disponibles
+
+### Motif	:
+Bloc : Structure stable qui ne change pas au cours des générations.
+Clignotant : Structure oscillante qui alterne entre deux positions.
+Planeur : Structure qui se déplace en diagonale au cours des générations.
+L'utilisateur peut également créer son propre motif en respectant le format des fichiers d'entrée.
+
+### 9.6. Format des fichiers d'entrée
+
+Les fichiers d'entrée sont des fichiers texte (.txt).
+La première ligne indique le nombre de lignes et le nombre de colonnes de la grille.
+Les lignes suivantes contiennent les états des cellules :
+•	0 : cellule morte.
+•	1 : cellule vivante.
+
+### 9.7. Utilisation du mode console
+
+Le mode console crée automatiquement un dossier de sortie contenant les différentes générations du jeu.
+Chaque fichier respecte le même format que le fichier d'entrée.
+
+### 9.8. Utilisation du mode graphique
+
+Le mode graphique ouvre une fenêtre permettant d'observer l'évolution des cellules en temps réel.
+Les cellules vivantes sont représentées en blanc et les cellules mortes en noir.
+
+### Commande :
+
+Flèche : vers le haut	Accélérer la simulation.
+Flèche : vers le bas	Ralentir la simulation.
+
+La simulation s'arrête automatiquement lorsque la grille devient stable ou lorsque le nombre maximal d'itérations est atteint.
+
+### 9.9. Lancement des tests unitaires
+
+Pour lancer l'ensemble des tests unitaires, utiliser la commande suivante :
+./main --tests
+Le terminal affiche le résultat de chaque test ainsi que le nombre total de tests réussis et échoués.
+
+### 10. Conclusion
+
+Ce projet nous a permis de mettre en pratique les différentes notions de programmation orientée objet étudiées en cours.
+Nous avons également appris à appliquer les principes SOLID, à utiliser STL et à intégrer une bibliothèque graphique externe comme SFML.
+La séparation des responsabilités entre les classes nous a permis d'obtenir un jeu structuré.
+Notre application permet de simuler le jeu de la vie à partir de différents motifs, en mode console ou en mode graphique. Les 18 tests unitaires réalisés ont permis de vérifier le bon fonctionnement des fonctionnalités.
+Ce projet nous a également permis de développer nos compétences en gestion de projet, en utilisation de GitHub.
+Parmi les améliorations possibles, nous pourrions ajouter de nouveaux motifs directement depuis l'interface graphique, permettre de modifier manuellement l'état des cellules ou proposer de nouvelles règles d'évolution.
+
+
+
+
+
 
