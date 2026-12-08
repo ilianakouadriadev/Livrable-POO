@@ -12,16 +12,30 @@ les notions de programmation orientée objet étudiées en cours.
 ## 2. Sommaire
 
 1. Contexte du projet
-2. Sommaire
-3. Contraintes à respecter
-4. Règles du jeu de la vie
-5. Application des principes SOLID
-   - Diagramme de classes
-   - Diagramme d'activité
-   - Diagramme de séquence
-6. Développement des fonctionnalités
-7. Tests et validation
-8. Conclusion
+2.	Sommaire
+3.	Contraintes à respecter
+4.	Règles du jeu de la vie
+5.	Application des principes SOLID
+6.	Diagrammes UML
+o	6.1. Diagramme de classes
+o	6.2. Diagramme d'activité
+o	6.3. Diagramme de séquence
+7.	Développement du projet
+o	7.1. Organisation des fichiers
+o	7.2. Gestion des états des cellules
+o	7.3. Gestion des cellules et de la grille
+o	7.4. Règles d'évolution
+o	7.5. Gestion des itérations
+o	7.6. Gestion des fichiers
+o	7.7. Modes d'exécution
+o	7.8. Menu interactif
+o	7.9. Programme principal
+8.	Utilisation de la STL et de SFML
+9.	Guide d'utilisation
+10.	Tests et validation
+11.	Gestion du projet et travail collaboratif
+12.	Conclusion
+
 
 ## 3. Contraintes à respecter
 
@@ -50,7 +64,7 @@ les notions de programmation orientée objet étudiées en cours.
   - Un mode graphique permettant de visualiser l'évolution de la grille et de régler la vitesse des itérations.
 - Mettre en place des tests permettant de vérifier le bon fonctionnement du programme.
 
-## 5. Règles du jeu de la vie
+## 4. Règles du jeu de la vie
 
 Le jeu de la vie repose sur une grille rectangulaire composée de cellules pouvant prendre deux états : vivante (1) ou morte (0).
 
@@ -70,7 +84,7 @@ Les états de toutes les cellules doivent être calculés à partir de la grille
 
 La simulation s'arrête lorsque la grille devient stable ou lorsque le nombre maximal d'itérations est atteint.
 
-## 8. Application des principes SOLID
+## 5. Application des principes SOLID
 
 Afin d'obtenir une application structurée, nous devons nous appuyer sur les cinq principes SOLID 
 dès la phase de conception.
@@ -93,8 +107,32 @@ Le schéma ci-dessous illustre cette séparation des responsabilités :
 
 <img width="458" height="282" alt="Capture d’écran 2026-11-27 à 15 01 37" src="https://github.com/user-attachments/assets/f5c06351-2238-408e-a8ee-60e1bbc1521f" />
 
+### O — Open/Closed Principle (Principe ouvert/fermé)
 
-### 8.2. Diagramme de classes
+Ce principe consiste à permettre l'ajout de nouvelles fonctionnalités sans avoir à modifier inutilement le code existant.
+Pour respecter ce principe, nous avons créé une classe abstraite RegleEvolution, dont hérite la classe RegleConway. Si nous souhaitons ajouter une nouvelle règle d'évolution, il est possible de créer une nouvelle classe héritant de RegleEvolution sans modifier la classe Jeu.
+
+### L — Liskov Substitution Principle (Principe de substitution de Liskov)
+
+Ce principe indique qu'une classe fille doit pouvoir être utilisée à la place de sa classe mère sans perturber le fonctionnement du programme.
+Dans notre projet, les classes EtatVivante et EtatMorte héritent de la classe abstraite EtatCellule. La classe Cellule utilise un pointeur de type EtatCellule*, ce qui lui permet de manipuler les deux états de la même manière grâce au polymorphisme.
+
+### I — Interface Segregation Principle (Principe de ségrégation des interfaces)
+
+Ce principe consiste à ne pas imposer aux classes des méthodes dont elles n'ont pas besoin.
+Par exemple, la classe abstraite ModeExecution définit la méthode executer(). Les classes ModeConsole et ModeGraphique implémentent cette méthode selon leur propre fonctionnement, sans être obligées d'implémenter les méthodes spécifiques à l'autre mode.
+
+### D — Dependency Inversion Principle (Principe d'inversion des dépendances)
+
+Ce principe consiste à faire dépendre les classes d'abstractions plutôt que d'implémentations concrètes.
+Dans notre projet, la classe Jeu utilise un pointeur de type RegleEvolution* plutôt que de dépendre directement de la classe RegleConway. La règle d'évolution est transmise au jeu lors de sa création.
+Cette organisation permet de rendre la logique du jeu indépendante de la règle utilisée et facilite les évolutions futures.
+
+
+
+### 6.Diagrammes UML
+
+### 6.1. Diagramme de classes
 
 Avant de commencer le développement, nous avons choisi de réaliser un diagramme de classes afin de définir 
 la structure de notre application.
@@ -155,7 +193,7 @@ Dans notre diagramme :
 Enfin, la classe `Terminal` est indépendante des autres classes. Elle est utilisée directement dans le `main.cpp` pour gérer les choix de l'utilisateur sans intervenir dans la logique du jeu.
 
 
-### 8.3. Diagramme d'activité
+### 6.2. Diagramme d'activité
 
 Le diagramme d'activité représente le déroulement du programme, du lancement jusqu'à la fin de la simulation.
 Il permet de visualiser les différentes étapes, les choix faits par l'utilisateur ou par le programme, et la boucle des itérations.
@@ -213,7 +251,7 @@ et que le nombre maximal d'itérations n'est pas atteint, le programme calcule u
 Ils indiquent la fin du programme. Notre programme peut se terminer de deux façons : lorsque le fichier est invalide,
 ou lorsque la simulation est terminée.
 
-### 8.4. Diagramme de séquence
+### 6.3. Diagramme de séquence
 
 Le diagramme de séquence représente les échanges entre les objets de notre programme au cours du temps.
 Il se lit de haut en bas et montre dans quel ordre les méthodes sont appelées lors d'une simulation.
@@ -273,4 +311,216 @@ Elles indiquent la période pendant laquelle un objet est en train d'exécuter u
    puis vérifie avec `estIdentique()` si la grille a changé.
 8. Le mode écrit la nouvelle génération dans le fichier, puis l'affiche dans le terminal ou dans la fenêtre.
 9. Quand la simulation est terminée, le mode écrit la raison de l'arrêt avec `ecrireFin()`, et le programme se termine.
+
+
+### 7. Développement du projet
+
+### 7.1. Organisation des fichiers
+
+Afin de faciliter la lecture et la maintenance du code, nous avons choisi de séparer les déclarations des classes de leurs méthodes.
+Notre projet est organisé de la manière suivante :
+
+Livrable-POO/
+│
+├── include/
+│   ├── EtatCellule.hpp
+│   ├── EtatVivante.hpp
+│   ├── EtatMorte.hpp
+│   ├── Cellule.hpp
+│   ├── Grille.hpp
+│   ├── RegleEvolution.hpp
+│   ├── RegleConway.hpp
+│   ├── Jeu.hpp
+│   ├── GestionFichier.hpp
+│   ├── ModeExecution.hpp
+│   ├── ModeConsole.hpp
+│   ├── ModeGraphique.hpp
+│   ├── Terminal.hpp
+│   └── TestsUnitaires.hpp
+│
+├── src/
+│   ├── EtatVivante.cpp
+│   ├── EtatMorte.cpp
+│   ├── Cellule.cpp
+│   ├── Grille.cpp
+│   ├── RegleConway.cpp
+│   ├── Jeu.cpp
+│   ├── GestionFichier.cpp
+│   ├── ModeConsole.cpp
+│   ├── ModeGraphique.cpp
+│   ├── Terminal.cpp
+│   └── TestsUnitaires.cpp
+│
+├── motifs/
+├── modeles/
+├── docs/
+├── main.cpp
+├── Makefile
+├── .gitignore
+└── README.md
+
+### Les fichiers et leur Rôle :
+
+include	 : Contient les fichiers d'en-tête (.hpp) dans lesquels sont déclarés les classes, leurs attributs et leurs méthodes.
+
+src : Contient les fichiers (.cpp) dans lesquels sont implémentées les méthodes des classes.
+
+motifs :	Contient les fichiers texte représentant les différents motifs du jeu.
+
+modeles : Contient des modèles de grilles vides.
+
+docs : Dossier destiné à la documentation du projet.
+
+main.cpp : Contient le main de notre code.
+
+Makefile : Permet d'automatiser la compilation du programme.
+
+README.md : Contient notre livrable, la documentation technique et le guide d'utilisation.
+
+### 7.2. Gestion des états des cellules
+
+Les fichiers concernés sont :
+
+•	EtatCellule.hpp
+•	EtatVivante.hpp et EtatVivante.cpp
+•	EtatMorte.hpp et EtatMorte.cpp
+
+Pour représenter les différents états d'une cellule, nous avons utilisé l'héritage et le polymorphisme.
+La classe EtatCellule est une classe abstraite qui contient une méthode virtuelle pure :
+virtual bool estVivante() = 0;
+Les classes EtatVivante et EtatMorte héritent de cette classe et redéfinissent la méthode estVivante().
+•	EtatVivante retourne true.
+•	EtatMorte retourne false.
+Cette organisation permet de manipuler les différents états à travers un même type de pointeur.
+
+### 7.3. Gestion des cellules et de la grille
+
+### Classe Cellule
+
+Fichiers concernés : Cellule.hpp et Cellule.cpp.
+
+La classe Cellule permet de représenter une cellule du jeu. Elle possède un attribut privé de type EtatCellule* qui représente son état actuel.
+Lors de sa création, une cellule est morte par défaut.
+Les méthodes getEtat() et setEtat() permettent respectivement de récupérer et de modifier son état.
+
+### Classe Grille
+
+Fichiers concernés : Grille.hpp et Grille.cpp.
+
+La classe Grille permet de stocker l'ensemble des cellules du jeu. Elle possède trois attributs principaux :
+•	Le nombre de lignes.
+•	Le nombre de colonnes.
+•	Un tableau dynamique à deux dimensions contenant les cellules.
+
+Nous avons utilisé les vectors de la STL pour représenter ce tableau :
+std::vector<std::vector<Cellule>> cellules;
+
+Les principales méthodes de cette classe sont :
+
+getCellule() : Accéder à une cellule à partir de ses coordonnées.
+compterVoisinsVivants() : Compter les cellules vivantes autour d'une cellule.
+estIdentique() : Comparer deux grilles afin de détecter une stabilisation.
+getNbLignes() : Récupérer le nombre de lignes.
+getNbColonnes() : Récupérer le nombre de colonnes.
+Lors du comptage des voisins, nous vérifions que les coordonnées restent dans les limites de la grille et que la cellule étudiée n'est pas comptée parmi ses propres voisines.
+
+### 7.4. Règles d'évolution
+
+Fichiers concernés :
+
+•	RegleEvolution.hpp
+•	RegleConway.hpp et RegleConway.cpp
+
+Nous avons choisi de séparer les règles d'évolution de la classe Jeu.
+La classe abstraite RegleEvolution définit la méthode calculerProchainEtat(), qui reçoit l'état actuel d'une cellule et son nombre de voisines vivantes.
+La classe RegleConway hérite de cette classe et implémente les règles du jeu de la vie présentées en haut.
+Cette séparation permet d'ajouter de nouvelles règles sans modifier le fonctionnement de la classe Jeu.
+
+### 7.5. Gestion des itérations
+
+Fichiers concernés : Jeu.hpp et Jeu.cpp.
+
+La classe Jeu permet de gérer le déroulement de la simulation. Elle possède une grille, une règle d'évolution, un compteur d'itérations, un nombre maximal d'itérations.
+
+La méthode effectuerIteration() réalise les étapes suivantes :
+1.	Créer une nouvelle grille de mêmes dimensions.
+2.	Parcourir toutes les cellules de la grille actuelle.
+3.	Compter les voisines vivantes de chaque cellule.
+4.	Calculer le nouvel état à l'aide de la règle d'évolution.
+5.	Enregistrer cet état dans la nouvelle grille.
+6.	Comparer les deux grilles pour détecter une stabilisation.
+7.	Remplacer l'ancienne grille par la nouvelle.
+8.	Incrémenter le compteur d'itérations.
+
+Nous utilisons deux grilles afin de ne pas modifier les états des cellules pendant le calcul. Toutes les cellules évoluent ainsi à partir de la même génération.
+La méthode estTermine() permet de vérifier si la grille est stable ou si le nombre maximal d'itérations est atteint.
+
+### 7.6. Gestion des fichiers
+
+Fichiers concernés : GestionFichier.hpp et GestionFichier.cpp.
+
+La classe GestionFichier permet de gérer la lecture et l'écriture des fichiers texte.
+Elle possède deux méthodes statiques :
+
+•	chargerGrille() : permet de lire un fichier, de récupérer les dimensions de la grille et d'initialiser les cellules.
+•	sauvegarderGrille() : permet d'enregistrer les dimensions et les états des cellules dans un fichier texte.
+
+Nous avons également mis en place une gestion des erreurs afin de détecter les fichiers inexistants, les dimensions invalides et les valeurs différentes de 0 ou 1.
+
+### 7.7. Modes d'exécution
+
+### Classe ModeExecution
+
+Fichier concerné : ModeExecution.hpp.
+
+Cette classe abstraite définit une méthode virtuelle pure commune aux deux modes :
+virtual void executer(Jeu& jeu) = 0;
+Les classes ModeConsole et ModeGraphique héritent de cette classe et implémentent chacune leur propre méthode d'exécution.
+
+### Classe ModeConsole
+
+Fichiers concernés : ModeConsole.hpp et ModeConsole.cpp.
+
+Le mode console permet de lancer une simulation sans interface graphique.
+À chaque itération, il demande à la classe Jeu de calculer une nouvelle grille, puis utilise GestionFichier pour enregistrer le résultat dans un fichier texte.
+Le dossier de sortie est créé automatiquement. La boucle se termine lorsque les conditions d'arrêt du jeu sont atteintes.
+
+### Classe ModeGraphique
+
+Fichiers concernés : ModeGraphique.hpp et ModeGraphique.cpp.
+
+Cette classe permet de visualiser l'évolution des cellules grâce à la bibliothèque SFML.
+Nous avons adapté le code SFML fourni au début du projet afin de l'intégrer à notre architecture orientée objet.
+
+Elle permet notamment de :
+•	Créer une fenêtre adaptée aux dimensions de la grille.
+•	Représenter les cellules vivantes par des carrés blancs.
+•	Exécuter automatiquement les itérations.
+•	Gérer les événements du clavier et de la fenêtre.
+•	Modifier la vitesse de la simulation.
+
+Une fois la simulation terminée, la fenêtre reste ouverte afin de permettre à l'utilisateur d'observer la dernière génération.
+
+### 7.8. Menu interactif
+
+Fichiers concernés : Terminal.hpp et Terminal.cpp.
+
+Nous avons ajouté un menu interactif afin de faciliter l'utilisation du programme.
+La classe Terminal permet de récupérer automatiquement les motifs disponibles dans le dossier motifs et de proposer différents choix à l'utilisateur.
+
+Elle possède trois méthodes :
+
+•	choisirMotif() : sélectionner un motif existant ou indiquer un autre fichier.
+•	choisirMode() : sélectionner le mode console ou graphique.
+•	choisirIterations() : définir le nombre maximal d'itérations.
+
+Une vérification des saisies permet également d'éviter que l'utilisateur sélectionne une option invalide.
+
+### 7.9. Programme principal
+
+Le fichier main.cpp permet de réunir les différentes classes de notre application.
+Il permet de récupérer les choix de l'utilisateur, de charger la grille initiale, de créer la règle de Conway et l'objet Jeu, puis de lancer le mode d'exécution sélectionné.
+Il permet également de lancer les tests unitaires avec un argument spécifique.
+Le programme principal ne contient pas directement les règles du jeu, celles-ci étant implémentées dans les classes correspondantes.
+
 
