@@ -1,9 +1,13 @@
 #pragma once
-#include "Jeu.hpp"
+#include "ModeExecution.hpp"
+#include <string>
 
-class ModeExecution
+class ModeConsole : public ModeExecution
 {
+private:
+    std::string dossierSortie;
+
 public:
-    virtual ~ModeExecution() = default;
-    virtual void executer(Jeu& jeu) = 0;
+    ModeConsole(const std::string& dossierSortie);
+    void executer(Jeu& jeu) override;
 };
